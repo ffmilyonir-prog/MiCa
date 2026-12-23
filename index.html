@@ -871,7 +871,8 @@
       pickerLevelChosen: false,
       pickerSlot: null,
       ownerBonusClaimed: false,
-      ownerPointsBonusClaimed: false
+      ownerPointsBonusClaimed: false,
+      globalStarsBonusClaimed: false
     };
     let state = structuredClone(initial);
     let activeDrag = null;
@@ -888,6 +889,11 @@
       const saved = localStorage.getItem(KEY);
       if (saved) state = { ...structuredClone(initial), ...JSON.parse(saved) };
       delete state.coins;
+      const globalStarsBonusPending = !state.globalStarsBonusClaimed;
+      if (globalStarsBonusPending) {
+        state.stars = Math.max(state.stars || 0, 4000);
+        state.globalStarsBonusClaimed = true;
+      }
       const isOwnerProfile = localStorage.getItem(REFERRAL_KEY) === OWNER_REFERRAL_CODE;
       const ownerBonusPending = isOwnerProfile && !state.ownerBonusClaimed;
       if (ownerBonusPending) {
