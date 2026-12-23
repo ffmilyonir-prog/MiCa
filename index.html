@@ -768,7 +768,7 @@
       <div class="content">
         <section class="referral-banner">
           <h2>🎁 مكافأة دعوة الأصدقاء</h2>
-          <p>شارك رابطك الخاص. يحصل صديقك على <span class="referral-reward">2500 نجمة</span> عند انضمامه.</p>
+          <p>شارك رابطك الخاص. يحصل صديقك على <span class="referral-reward">1500 نجمة</span> عند انضمامه.</p>
         </section>
         <section class="referral-card">
           <h3>ادعُ واكسب</h3>
@@ -838,7 +838,7 @@
     const KEY = "sheep-farm-v2";
     const REFERRAL_KEY = "sheep-farm-referral-code";
     const REFERRED_BY_KEY = "sheep-farm-referred-by";
-    const OWNER_REFERRAL_CODE = "5bc0784a5bc5";
+    const OWNER_REFERRAL_CODE = "b9b0a1203807";
     const WHATSAPP_NUMBER = "213779102745";
     const videoClips = [
       { title: "الحمل الصغير يكتشف العشب", extra: "🌼" },
@@ -913,7 +913,7 @@
       if (ownerBonusPending || ownerPointsBonusPending) {
         showToast("تم تحديث رصيدك إلى مليون جوهرة ومليون نقطة");
       } else if (referralStarsAwarded) {
-        showToast("مبروك! حصلت على 2500 نجمة من رابط الدعوة");
+        showToast("مبروك! حصلت على 1500 نجمة من رابط الدعوة");
       }
     }
 
@@ -1152,7 +1152,7 @@
           !state.referredBy && !localStorage.getItem(REFERRED_BY_KEY)) {
         state.referredBy = code;
         if (!state.referralBonusReceived) {
-          if (code === OWNER_REFERRAL_CODE) state.stars += 2500;
+          if (code === OWNER_REFERRAL_CODE) state.stars += 1500;
           else state.points += 150;
           state.referralBonusReceived = true;
           awarded = code === OWNER_REFERRAL_CODE;
