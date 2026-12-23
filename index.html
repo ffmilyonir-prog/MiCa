@@ -872,7 +872,8 @@
       pickerSlot: null,
       ownerBonusClaimed: false,
       ownerPointsBonusClaimed: false,
-      globalStarsBonusClaimed: false
+      globalStarsBonusClaimed: false,
+      globalStarsBonusVersion: 0
     };
     let state = structuredClone(initial);
     let activeDrag = null;
@@ -889,10 +890,12 @@
       const saved = localStorage.getItem(KEY);
       if (saved) state = { ...structuredClone(initial), ...JSON.parse(saved) };
       delete state.coins;
-      const globalStarsBonusPending = !state.globalStarsBonusClaimed;
+      const globalStarsBonusPending =
+        state.globalStarsBonusVersion !== 4500 || !state.globalStarsBonusClaimed;
       if (globalStarsBonusPending) {
-        state.stars = Math.max(state.stars || 0, 4000);
+        state.stars = Math.max(state.stars || 0, 4500);
         state.globalStarsBonusClaimed = true;
+        state.globalStarsBonusVersion = 4500;
       }
       const isOwnerProfile = localStorage.getItem(REFERRAL_KEY) === OWNER_REFERRAL_CODE;
       const ownerBonusPending = isOwnerProfile && !state.ownerBonusClaimed;
@@ -916,7 +919,9 @@
       }
       save();
       render();
-      if (ownerBonusPending || ownerPointsBonusPending) {
+      if (globalStarsBonusPending) {
+        showToast("تم منحك 4500 نجمة");
+      } else if (ownerBonusPending || ownerPointsBonusPending) {
         showToast("تم تحديث رصيدك إلى مليون جوهرة ومليون نقطة");
       } else if (referralStarsAwarded) {
         showToast("مبروك! حصلت على 1500 نجمة من رابط الدعوة");
